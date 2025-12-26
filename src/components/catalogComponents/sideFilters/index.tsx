@@ -61,7 +61,6 @@ const SideFilters: FC = () => {
 				: filters
 				? getYear(filters.minYear)
 				: 0,
-		// eslint-disable-next-line
 		[filters?.minYear, catalog.createYear.from]
 	);
 
@@ -72,7 +71,6 @@ const SideFilters: FC = () => {
 				: filters
 				? getYear(filters.maxYear)
 				: 0,
-		// eslint-disable-next-line
 		[filters?.maxYear, catalog.createYear.to]
 	);
 
@@ -177,7 +175,6 @@ const SideFilters: FC = () => {
 			catalog.race.from ? catalog.race.from : filters ? filters.minRace : 0,
 			catalog.race.to ? catalog.race.to : filters ? filters.maxRace : 0,
 		]);
-		// eslint-disable-next-line
 	}, [
 		filters?.minPrice,
 		filters?.maxPrice,

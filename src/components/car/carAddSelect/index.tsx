@@ -53,29 +53,24 @@ const CarAddSelect: React.FC<PropCarSelect> = ({
 		serverRequest();
 	}, [serverRequest]);
 
-	// Функція для отримання назви типу палива по ID
 	const getFuelTypeName = (fuelId: string) => {
 		const fuel = data.fuels.find((f: any) => f.id === fuelId);
 		return fuel ? fuel.fuelType : '';
 	};
 
-	// Перевірка, чи вибраний тип палива є електро
 	const isElectro = () => {
 		if (!selectedValue.fuelId) return false;
 		const fuel = data.fuels.find((f: any) => f.id === selectedValue.fuelId);
 		return fuel ? fuel.fuelType.toLowerCase() === 'electro' || fuel.fuelType.toLowerCase() === 'електро' : false;
 	};
 
-	// Фільтруємо двигуни по вибраному типу палива
 	const filteredEngines = useMemo(() => {
 		if (!selectedValue.fuelId) return data.engines;
 		return data.engines.filter((engine: any) => {
-			// Можливо fuelId як окреме поле або через fuel.id
 			return engine.fuelId === selectedValue.fuelId || engine.fuel?.id === selectedValue.fuelId;
 		});
 	}, [selectedValue.fuelId, data.engines]);
 
-	// Автоматично вибираємо перший електро двигун при виборі електро
 	useEffect(() => {
 		if (selectedValue.fuelId && isElectro() && filteredEngines.length > 0 && !selectedValue.engineId) {
 			const firstElectroEngine = filteredEngines[0] as any;
@@ -87,15 +82,12 @@ const CarAddSelect: React.FC<PropCarSelect> = ({
 				}));
 			}
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedValue.fuelId, filteredEngines]);
 
-	// Отримуємо список унікальних об'ємів для вибраної моделі + типу палива з бази даних
 	const availableVolumes = useMemo(() => {
 		if (isElectro()) return [];
 		if (!selectedValue.fuelId || !selectedValue.modelId || filteredEngines.length === 0) return [];
 		
-		// Отримуємо унікальні об'єми з двигунів для вибраної моделі + типу палива
 		const volumes = filteredEngines
 			.map((engine: any) => engine.volume)
 			.filter((volume: number | undefined) => volume !== undefined && volume !== null && !isNaN(volume) && volume > 0)
@@ -105,10 +97,8 @@ const CarAddSelect: React.FC<PropCarSelect> = ({
 		return volumes;
 	}, [selectedValue.fuelId, selectedValue.modelId, filteredEngines]);
 
-	// Знаходимо двигун по об'єму
 	const findEngineByVolume = (volume: number | string): any => {
 		const volumeNum = typeof volume === 'string' ? parseFloat(volume) : volume;
-		// filteredEngines вже містить двигуни для вибраної моделі + типу палива
 		return filteredEngines.find((engine: any) => {
 			if (!engine.volume) return false;
 			return Math.abs(engine.volume - volumeNum) < 0.01;
@@ -130,10 +120,10 @@ const CarAddSelect: React.FC<PropCarSelect> = ({
 								setSelectedValue((prev: CarSelectedValue) => ({
 									...prev,
 									brandId: event.target.value,
-									modelId: '', // Скидаємо модель при зміні марки
-									engineId: '', // Скидаємо двигун при зміні марки
-									fuelId: '', // Скидаємо тип палива при зміні марки
-									volume: undefined, // Скидаємо об'єм при зміні марки
+									modelId: '',
+									engineId: '',
+									fuelId: '',
+									volume: undefined,
 								}))
 							}
 							value={selectedValue.brandId}
@@ -155,11 +145,11 @@ const CarAddSelect: React.FC<PropCarSelect> = ({
 							labelId="demo-simple-select-label"
 							onChange={(event) =>
 								setSelectedValue((prev: CarSelectedValue) => ({
-									...prev,
+									...									prev,
 									modelId: event.target.value,
-									engineId: '', // Скидаємо двигун при зміні моделі
-									fuelId: '', // Скидаємо тип палива при зміні моделі
-									volume: undefined, // Скидаємо об'єм при зміні моделі
+									engineId: '',
+									fuelId: '',
+									volume: undefined,
 								}))
 							}
 							value={selectedValue.modelId}
@@ -184,10 +174,10 @@ const CarAddSelect: React.FC<PropCarSelect> = ({
 							onChange={(event) => {
 								const newFuelId = event.target.value;
 								setSelectedValue((prev: CarSelectedValue) => ({
-									...prev,
+									...									prev,
 									fuelId: newFuelId,
-									engineId: '', // Скидаємо двигун при зміні типу палива
-									volume: undefined, // Скидаємо об'єм при зміні типу палива
+									engineId: '',
+									volume: undefined,
 								}));
 							}}
 							value={selectedValue.fuelId}

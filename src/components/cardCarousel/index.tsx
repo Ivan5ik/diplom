@@ -41,7 +41,6 @@ const CardCarousel = () => {
 		catalogService.paginate(paginationRequest, []).then((response) => {
 			setCars(response.cars && response.cars);
 		});
-		// eslint-disable-next-line
 	}, [catalogService.paginate]);
 
 	return (

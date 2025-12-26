@@ -17,7 +17,6 @@ type Props = {
 };
 
 const CarCharacteristics: FC<Props> = ({ car }) => {
-	// Формуємо значення типу палива з об'ємом двигуна
 	const fuelTypeWithVolume = (() => {
 		if (!car?.engine) return undefined;
 		const fuelType = car.engine.fuel?.fuelType || '';

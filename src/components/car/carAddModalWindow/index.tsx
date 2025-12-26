@@ -153,7 +153,6 @@ const CarAddModalWindow: React.FC<PropCarAdd> = ({
 		const isValid = requestValidation();
 		let errorMessage = '';
 		if (isValid) {
-			// Перевіряємо, чи вибрано двигун (engineId має бути встановлений при виборі об'єму або електро)
 			if (!newCar.engineId) {
 				errorMessage = 'Двигун не вибрано';
 			}

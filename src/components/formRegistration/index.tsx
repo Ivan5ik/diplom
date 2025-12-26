@@ -115,7 +115,6 @@ const FormRegistration = () => {
 			newUser.email !== '' &&
 			newUser.password !== ''
 		) {
-			// Створюємо об'єкт для відправки, включаючи adminSecretPassword тільки якщо він введений
 			const userToRegister = {
 				firstName: newUser.firstName,
 				lastName: newUser.lastName,

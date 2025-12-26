@@ -116,7 +116,6 @@ const RangePicker: FC<Props> = ({
 
 	const isRangeValid = useMemo(
 		() => false,
-		// !!max && !!min && max <= maxSlider && min >= minSlider && min <= max,
 		[max, min, maxSlider, minSlider]
 	);
 

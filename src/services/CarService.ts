@@ -19,8 +19,6 @@ import { ICreateModel, ModelRequest, Model } from '@/type/model';
 import { api } from './Api';
 
 class CarService {
-	//CAR
-
 	async addNewCar(newCar: INewCar): Promise<RequestSuccessful> {
 		const response = await api.post('/cars/create', newCar);
 		return response.data;
@@ -74,8 +72,6 @@ class CarService {
 		return response.data;
 	}
 
-	//COLOR
-
 	async addColor(newColor: INewColor): Promise<void> {
 		const response = await api.post('/color', newColor);
 		return response.data;
@@ -102,8 +98,6 @@ class CarService {
 		const response = await api.delete(`/color/${id}`);
 		return response.data;
 	}
-
-	//BRAND
 
 	async addBrand(formData: FormData): Promise<void> {
 		const response = await api.post('/brand', formData, {
@@ -136,8 +130,6 @@ class CarService {
 		return response.data;
 	}
 
-	//MODEL
-
 	async addModel(
 		id: string | undefined,
 		model: ICreateModel
@@ -164,8 +156,6 @@ class CarService {
 		return response.data;
 	}
 
-	//ENGINE
-
 	async addEngine(newEngine: INewEngine): Promise<void> {
 		const response = await api.post('/engine', newEngine);
 		return response.data;
@@ -188,8 +178,6 @@ class CarService {
 		const response = await api.delete(`/engine/${engineId}`);
 		return response.data;
 	}
-
-	// OTHER
 
 	async addBodyType(newBodyType: INewBodyType): Promise<void> {
 		const response = await api.post('/body-type', newBodyType);
