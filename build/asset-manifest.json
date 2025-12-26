@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/static/css/main.2321f25b.css",
+    "main.js": "/static/js/main.2825a562.js",
+    "static/media/Jost-MediumItalic.ttf": "/static/media/Jost-MediumItalic.b88f56a6fadc2ec40530.ttf",
+    "static/media/Jost-ExtraBold.ttf": "/static/media/Jost-ExtraBold.5ed7aa2b4bbb5c266355.ttf",
+    "static/media/Jost-Medium.ttf": "/static/media/Jost-Medium.6b59eccdfbb145802814.ttf",
+    "static/media/Jost-Light.ttf": "/static/media/Jost-Light.3190500f570b2fb9409f.ttf",
+    "static/media/Jost-Bold.ttf": "/static/media/Jost-Bold.d26e8e629f57716e90a0.ttf",
+    "static/media/Jost-Regular.ttf": "/static/media/Jost-Regular.ca33bfb0214ee2e6936a.ttf",
+    "index.html": "/index.html",
+    "main.2321f25b.css.map": "/static/css/main.2321f25b.css.map",
+    "main.2825a562.js.map": "/static/js/main.2825a562.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.2321f25b.css",
+    "static/js/main.2825a562.js"
+  ]
+}
